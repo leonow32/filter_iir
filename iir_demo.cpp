@@ -5,16 +5,7 @@
 
 namespace filter_iir {
 
-	FilterIIR demo_filter(0, 0.5);
-
-	void test(int argc, char * argv[]) {
-
-		uint16_t new_data;
-		if(parse_uint(argv[1], &new_data)) return;
-
-		demo_filter.feed(new_data);
-		demo_filter.debug();
-	}
+	FilterIIR<float> demo_filter(0, 0.5);
 
 	void value_get_cmd(int argc, char * argv[]) {
 		printf("%f\n", demo_filter.value_get());
@@ -51,7 +42,7 @@ namespace filter_iir {
 		uint8_t loops;
 		if(parse_dec(argv[2], &loops)) return;
 
-		for(uint8_t i = 0; i < loops; i++) {
+		while(loops--) {
 			demo_filter.feed(new_data);
 			printf("%f\n", demo_filter.value_get());
 		}

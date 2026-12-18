@@ -4,8 +4,7 @@
 
 #include "../uCosmos/uCosmos.h"
 #include "../_config/iir_config.h"
-#include <cstdio>
-#include <cmath>
+#include <type_traits>
 
 #if IIR_CONFIG_VERSION < 261218
 	#error "The version of the configuration file stored in the repository is not supported. Please copy `iir/template/iir_config.h` to your `_config` folder"
@@ -13,41 +12,40 @@
 
 namespace filter_iir {
 	
+	template<typename T = float>
 	class FilterIIR {
+		static_assert(std::is_same<T, float>::value || std::is_same<T, double>::value, "FilterIIR supports only float and double");
+
 		private:
-			float value;
-			float coef;
+			T value;
+			T coef;
 
 		public:
-			FilterIIR(float value_init, float coef_init) {
-				LOGI("Init(value=%f, coef=%f)", value_init, coef_init);
+			FilterIIR(T value_init, T coef_init) {
+				// LOGI("%s(value=%f, coef=%f)", __func__, value_init, coef_init);
 				value_set(value_init);
 				coef_set(coef_init);
 			}
 
-			void value_set(float new_value) {
+			void value_set(T new_value) {
 				value = new_value;
 			}
 
-			float value_get(void) {
+			T value_get(void) {
 				return value;
 			}
 
-			void coef_set(float new_coef) {
-				if(new_coef < 0 || new_coef > 1) LOGE("coef_set(%f) - coef value must be in range 0...1");
+			void coef_set(T new_coef) {
+				if(new_coef < 0 || new_coef > 1) LOGE("coef_set(%f) - coef value must be in range 0...1", new_coef);
 				coef = new_coef;
 			}
 
-			float coef_get(void) {
+			T coef_get(void) {
 				return coef;
 			}
 
-			void feed(float data) {
-				value = value*(1.0-coef) + data*coef;
-			}
-
-			void debug(void) {
-				printf("%f\t%f\n", value, coef);
+			void feed(T data) {
+				value = value*(T(1)-coef) + data*coef;
 			}
 	};
 }
