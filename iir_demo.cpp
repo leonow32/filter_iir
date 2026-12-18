@@ -18,6 +18,7 @@ namespace filter_iir {
 		if(parse_float(argv[1], &new_value)) return;
 
 		demo_filter.value_set(new_value);
+		print_ok();
 	}
 
 	void coef_get_cmd(int argc, char * argv[]) {
@@ -31,6 +32,7 @@ namespace filter_iir {
 		if(parse_float(argv[1], &new_coef)) return;
 
 		demo_filter.coef_set(new_coef);
+		print_ok();
 	}
 
 	void feed_cmd(int argc, char * argv[]) {
@@ -46,6 +48,8 @@ namespace filter_iir {
 			demo_filter.feed(new_data);
 			printf("%f\n", demo_filter.value_get());
 		}
+
+		print_ok();
 	}
 }
 
