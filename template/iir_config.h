@@ -2,7 +2,9 @@
 #define IIR_CONFIG_H_
 #include "_config/_config.h"
 
-#if PRODUCT_TEXT_TIMER_V35
+#define IIR_CONFIG_VERSION				261218
+
+#if PRODUCT_DEMO
 	#define IIR_USE_DEMO_COMMANDS 		1
 	#define IIR_CONFIG_DONE
 #endif
