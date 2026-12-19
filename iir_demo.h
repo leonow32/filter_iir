@@ -2,7 +2,6 @@
 #define IIR_COMMANDS_H_
 
 #include "iir.h"
-#include "../uCosmos/uCosmos.h"
 
 namespace filter_iir {
 	void value_get_cmd(int argc, char * argv[]);

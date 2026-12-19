@@ -1,6 +1,7 @@
-#include "../_config/_config.h"
+#include "_config/_config.h"
 #if COMPONENT_FILTER_IIR
 #include "iir_demo.h"
+#include "uCosmos/uCosmos.h"
 #if IIR_USE_DEMO_COMMANDS
 
 namespace filter_iir {
