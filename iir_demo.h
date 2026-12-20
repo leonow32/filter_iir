@@ -1,8 +1,6 @@
 #ifndef IIR_COMMANDS_H_
 #define IIR_COMMANDS_H_
 
-#include "iir.h"
-
 namespace filter_iir {
 	void value_get_cmd(int argc, char * argv[]);
 	void value_set_cmd(int argc, char * argv[]);
