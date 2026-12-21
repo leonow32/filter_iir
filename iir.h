@@ -2,8 +2,8 @@
 #define FILTER_IIR_H_
 #if COMPONENT_FILTER_IIR
 
-#include "../uCosmos/uCosmos.h"
-#include "../_config/iir_config.h"
+#include "uCosmos/uCosmos.h"
+#include "_config/iir_config.h"
 #include <type_traits>
 
 #if IIR_CONFIG_VERSION < 261218
